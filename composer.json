@@ -1,0 +1,46 @@
+{
+  "name": "monolytics/craft-monolytics",
+  "description": "See how visitors use your website and ask them why. Session replay and website surveys, free to start.",
+  "type": "craft-plugin",
+  "license": "MIT",
+  "homepage": "https://monolytics.app/integrations/craft-cms/",
+  "authors": [
+    {
+      "name": "Monolytics",
+      "homepage": "https://monolytics.app"
+    }
+  ],
+  "support": {
+    "email": "support@monolytics.app",
+    "issues": "https://github.com/monolytics/monolytics-craft-plugin/issues",
+    "source": "https://github.com/monolytics/monolytics-craft-plugin",
+    "docs": "https://monolytics.app/integrations/craft-cms/"
+  },
+  "keywords": [
+    "craft",
+    "cms",
+    "craftcms",
+    "craft-plugin",
+    "session replay",
+    "surveys",
+    "analytics"
+  ],
+  "require": {
+    "php": "^8.2",
+    "craftcms/cms": "^5.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "monolytics\\monolytics\\": "src/"
+    }
+  },
+  "extra": {
+    "handle": "monolytics",
+    "name": "Monolytics – Session Replay & Surveys",
+    "developer": "Monolytics",
+    "developerUrl": "https://monolytics.app",
+    "documentationUrl": "https://monolytics.app/integrations/craft-cms/",
+    "changelogUrl": "https://raw.githubusercontent.com/monolytics/monolytics-craft-plugin/main/CHANGELOG.md",
+    "class": "monolytics\\monolytics\\Plugin"
+  }
+}

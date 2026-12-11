@@ -1,0 +1,17 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="256" height="256" rx="48" fill="url(#bg)"/>
+  <rect x="36" y="36" width="184" height="184" rx="52" fill="url(#tile)"/>
+  <rect x="58" y="58" width="140" height="140" rx="42" stroke="white" stroke-opacity="0.08"/>
+  <path d="M128 74L172 145.4C160.257 152.788 144.835 157.267 128 157.267C111.165 157.267 95.7429 152.788 84 145.4L128 74Z" fill="white"/>
+  <ellipse cx="128" cy="182" rx="44" ry="10" fill="#D8E4F2" fill-opacity="0.2"/>
+  <defs>
+    <linearGradient id="bg" x1="128" y1="0" x2="128" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F7FA"/>
+      <stop offset="1" stop-color="#EDF1F5"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="128" y1="36" x2="128" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B2531"/>
+      <stop offset="1" stop-color="#141B24"/>
+    </linearGradient>
+  </defs>
+</svg>

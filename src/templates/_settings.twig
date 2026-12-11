@@ -1,0 +1,18 @@
+{% import '_includes/forms' as forms %}
+
+{{ forms.textField({
+  label: 'Domain code',
+  instructions: 'In Monolytics, open your site’s install code and copy the value after `domainCode`. While it is empty, the plugin adds nothing.',
+  id: 'domainCode',
+  name: 'domainCode',
+  value: settings.domainCode,
+  errors: settings.getErrors('domainCode'),
+}) }}
+
+{{ forms.lightswitchField({
+  label: 'Wait for cookie consent',
+  instructions: 'The tracker loads but records nothing until your cookie banner turns recording on. <a href="https://monolytics.app/cookie-consent/" target="_blank" rel="noopener">How to connect your banner (?)</a>',
+  id: 'waitForConsent',
+  name: 'waitForConsent',
+  on: settings.waitForConsent,
+}) }}

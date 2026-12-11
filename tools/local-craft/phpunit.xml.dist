@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit
+  bootstrap="../../vendor/autoload.php"
+  cacheDirectory="../../tmp/phpunit"
+  colors="true"
+  failOnDeprecation="true"
+  failOnNotice="true"
+  failOnPhpunitDeprecation="true"
+  failOnRisky="true"
+  failOnWarning="true"
+>
+  <testsuites>
+    <testsuite name="Monolytics Craft Plugin">
+      <directory>../../tests/unit</directory>
+    </testsuite>
+  </testsuites>
+</phpunit>

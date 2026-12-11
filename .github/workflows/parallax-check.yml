@@ -1,0 +1,93 @@
+name: Parallax Check
+
+# Captures every plugin screen of tests/visual from the Craft sandbox in
+# the pinned Playwright container and uploads it to Parallax as a check run
+# (labelled check-<short sha>), which never moves baselines. A reviewer checks
+# the run; nobody accepts baselines here.
+# Only trusted events run it, so a pull request, also one from a fork, never
+# reaches the Parallax token. A maintainer dispatches it on a branch of this
+# repository before the merge; the push to `main` checks what merged.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'composer.json'
+      - 'package-lock.json'
+      - 'tests/visual/**'
+      - 'tools/visual/**'
+      - 'tools/local-craft/**'
+      - '.github/workflows/parallax-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: parallax-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  parallax:
+    name: parallax
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PARALLAX_URL: https://parallax.monolytics.app/parallax
+      SOURCE_SHA: ${{ github.sha }}
+    steps:
+      - name: Name this run's sandbox
+        run: |
+          echo "SANDBOX_NAME=craft-visual-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "${GITHUB_ENV}"
+          echo "SANDBOX_PORT=$((20000 + (GITHUB_RUN_ID * 7 + GITHUB_RUN_ATTEMPT + 6000) % 12000))" >> "${GITHUB_ENV}"
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The container runs the suite with the repository's Node.
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Read the pinned Playwright image
+        id: image
+        run: node tools/visual/capture.mjs --print-image >> "${GITHUB_OUTPUT}"
+
+      - name: Capture the plugin screens
+        id: capture
+        env:
+          CI: true
+          MONOLYTICS_VISUAL_OUTPUT: ${{ runner.temp }}/visual
+        run: node tools/visual/capture.mjs
+
+      - name: Install the Parallax CLI
+        id: cli
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        env:
+          PARALLAX_TOKEN: ${{ secrets.PARALLAX_CHECK_TOKEN }}
+        run: bash tools/visual/parallax-cli.sh
+
+      - name: Upload a check run
+        id: upload
+        if: ${{ !cancelled() && steps.cli.outcome == 'success' }}
+        env:
+          PARALLAX_TOKEN: ${{ secrets.PARALLAX_CHECK_TOKEN }}
+          OUT_DIR: ${{ runner.temp }}/visual/parallax-out
+          PLAYWRIGHT: ${{ steps.image.outputs.version }}
+          IMAGE: ${{ steps.image.outputs.image }}
+          COMPLETE: ${{ steps.capture.outcome == 'success' }}
+          EXPECTED: ${{ steps.image.outputs.screenshots }}
+          PHP_VERSION: ${{ steps.image.outputs.php }}
+        run: bash tools/visual/parallax-upload.sh
+
+      # A cancelled run may skip the capture's own cleanup.
+      - name: Remove this run's capture container and sandbox
+        if: ${{ always() && env.SANDBOX_NAME != '' }}
+        run: |
+          docker rm -f "${SANDBOX_NAME}-capture" "${SANDBOX_NAME}" "${SANDBOX_NAME}-db" >/dev/null 2>&1 || true
+          docker network rm "${SANDBOX_NAME}" >/dev/null 2>&1 || true

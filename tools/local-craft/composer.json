@@ -1,0 +1,21 @@
+{
+  "name": "monolytics/craft-plugin-tooling",
+  "description": "Unit test runner for the Monolytics Craft plugin at the repository root.",
+  "license": "MIT",
+  "type": "project",
+  "require-dev": {
+    "phpunit/phpunit": "11.5.58"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "monolytics\\monolytics\\": "../../src/",
+      "monolytics\\monolytics\\tests\\": "../../tests/"
+    }
+  },
+  "config": {
+    "vendor-dir": "../../vendor",
+    "platform": {
+      "php": "8.2.0"
+    }
+  }
+}
