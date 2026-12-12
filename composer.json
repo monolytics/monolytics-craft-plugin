@@ -12,7 +12,6 @@
   ],
   "support": {
     "email": "support@monolytics.app",
-    "issues": "https://github.com/monolytics/monolytics-craft-plugin/issues",
     "source": "https://github.com/monolytics/monolytics-craft-plugin",
     "docs": "https://monolytics.app/integrations/craft-cms/"
   },
