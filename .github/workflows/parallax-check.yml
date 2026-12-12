@@ -3,7 +3,8 @@ name: Parallax Check
 # Captures every plugin screen of tests/visual from the Craft sandbox in
 # the pinned Playwright container and uploads it to Parallax as a check run
 # (labelled check-<short sha>), which never moves baselines. A reviewer checks
-# the run; nobody accepts baselines here.
+# the run; nobody accepts baselines here. Parallax Release makes the release
+# run of a tag, whose decision moves them.
 # Only trusted events run it, so a pull request, also one from a fork, never
 # reaches the Parallax token. A maintainer dispatches it on a branch of this
 # repository before the merge; the push to `main` checks what merged.

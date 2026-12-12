@@ -8,7 +8,7 @@ set -euo pipefail
 
 : "${PARALLAX_URL:?}" "${RUNNER_TEMP:?}" "${GITHUB_PATH:?}"
 if [[ -z "${PARALLAX_TOKEN:-}" ]]; then
-  echo "::error::PARALLAX_TOKEN is empty: this job cannot read the PARALLAX_CHECK_TOKEN secret."
+  echo "::error::PARALLAX_TOKEN is empty: this job cannot read its Parallax token: PARALLAX_CHECK_TOKEN on a fork pull request, or PARALLAX_TOKEN outside the parallax-release environment."
   exit 1
 fi
 
